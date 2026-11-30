@@ -11,6 +11,9 @@ let isExercise = true;
 
 let wakeLock = null;
 
+let exerciseUnit = "seconds";
+let pauseUnit = "seconds";
+
 async function keepAwake() {
 
     try {
@@ -31,8 +34,11 @@ function beep(duration = 300, frequency = 800) {
     const audioContext =
         new (window.AudioContext || window.webkitAudioContext)();
 
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
+    const oscillator =
+        audioContext.createOscillator();
+
+    const gain =
+        audioContext.createGain();
 
     oscillator.connect(gain);
     gain.connect(audioContext.destination);
@@ -43,12 +49,17 @@ function beep(duration = 300, frequency = 800) {
     oscillator.start();
 
     setTimeout(() => {
+
         oscillator.stop();
+
     }, duration);
+
 }
 
 function longWhistle() {
+
     beep(700, 600);
+
 }
 
 function doubleWhistle() {
@@ -56,14 +67,66 @@ function doubleWhistle() {
     beep(300, 1000);
 
     setTimeout(() => {
+
         beep(300, 1000);
+
     }, 400);
+
+}
+
+function setUnit(type, unit) {
+
+    if (type === "exercise") {
+
+        exerciseUnit = unit;
+
+        document
+            .getElementById("exerciseSeconds")
+            .classList.remove("active");
+
+        document
+            .getElementById("exerciseMinutes")
+            .classList.remove("active");
+
+        document
+            .getElementById(
+                unit === "seconds"
+                ? "exerciseSeconds"
+                : "exerciseMinutes"
+            )
+            .classList.add("active");
+    }
+
+    if (type === "pause") {
+
+        pauseUnit = unit;
+
+        document
+            .getElementById("pauseSeconds")
+            .classList.remove("active");
+
+        document
+            .getElementById("pauseMinutes")
+            .classList.remove("active");
+
+        document
+            .getElementById(
+                unit === "seconds"
+                ? "pauseSeconds"
+                : "pauseMinutes"
+            )
+            .classList.add("active");
+    }
+
 }
 
 function updateDisplay() {
 
-    const minutes = Math.floor(timeLeft / 60);
-    const seconds = timeLeft % 60;
+    const minutes =
+        Math.floor(timeLeft / 60);
+
+    const seconds =
+        timeLeft % 60;
 
     document.getElementById("timer").textContent =
         String(minutes).padStart(2, "0") +
@@ -73,23 +136,38 @@ function updateDisplay() {
     document.getElementById("round").textContent =
         `Runde ${currentRound} / ${totalRounds}`;
 
-    const timer = document.getElementById("timer");
+    const timer =
+        document.getElementById("timer");
 
     if (timeLeft <= 5) {
+
         timer.classList.add("blink");
         timer.classList.add("warning");
+
     } else {
+
         timer.classList.remove("blink");
         timer.classList.remove("warning");
+
     }
 
     if (isExercise) {
+
+        const pauseText =
+            pauseUnit === "minutes"
+                ? `${Number(document.getElementById("pauseTime").value)} Minute(n) Pause`
+                : `${Number(document.getElementById("pauseTime").value)} Sekunde(n) Pause`;
+
         document.getElementById("nextAction").textContent =
-            `Danach: ${pauseTime} Sekunden Pause`;
+            `Danach: ${pauseText}`;
+
     } else {
+
         document.getElementById("nextAction").textContent =
             `Danach: Runde ${currentRound + 1}`;
+
     }
+
 }
 
 async function startTimer() {
@@ -104,30 +182,50 @@ async function startTimer() {
     pauseTime =
         Number(document.getElementById("pauseTime").value);
 
+    if (exerciseUnit === "minutes") {
+
+        exerciseTime *= 60;
+
+    }
+
+    if (pauseUnit === "minutes") {
+
+        pauseTime *= 60;
+
+    }
+
     totalRounds =
         Number(document.getElementById("rounds").value);
 
     if (timeLeft === 0) {
 
         currentRound = 1;
+
         isExercise = true;
+
         timeLeft = exerciseTime;
 
         document.getElementById("status").textContent =
             "ÜBUNG";
 
-        document.body.style.background = "#16a34a";
+        document.body.style.background =
+            "#16a34a";
+
     }
 
     updateDisplay();
 
-    interval = setInterval(runTimer, 1000);
+    interval =
+        setInterval(runTimer, 1000);
+
 }
 
 function pauseTimer() {
 
     clearInterval(interval);
+
     interval = null;
+
 }
 
 function runTimer() {
@@ -149,7 +247,8 @@ function runTimer() {
             document.getElementById("status").textContent =
                 "PAUSE";
 
-            document.body.style.background = "#ea580c";
+            document.body.style.background =
+                "#ea580c";
 
             timeLeft = pauseTime;
 
@@ -158,11 +257,15 @@ function runTimer() {
             currentRound++;
 
             if (currentRound > totalRounds) {
+
                 finishTraining();
+
                 return;
+
             }
 
             timeLeft = exerciseTime;
+
         }
 
     } else {
@@ -172,8 +275,11 @@ function runTimer() {
         currentRound++;
 
         if (currentRound > totalRounds) {
+
             finishTraining();
+
             return;
+
         }
 
         isExercise = true;
@@ -181,10 +287,13 @@ function runTimer() {
         document.getElementById("status").textContent =
             "ÜBUNG";
 
-        document.body.style.background = "#16a34a";
+        document.body.style.background =
+            "#16a34a";
 
         timeLeft = exerciseTime;
+
     }
+
 }
 
 function finishTraining() {
@@ -193,13 +302,15 @@ function finishTraining() {
 
     interval = null;
 
-    document.body.style.background = "#1f2937";
+    document.body.style.background =
+        "#1f2937";
 
     document.getElementById("status").textContent =
         "TRAINING BEENDET ✅";
 
     document.getElementById("nextAction").textContent =
         "Gut gemacht! ⚽";
+
 }
 
 function resetTimer() {
@@ -212,7 +323,8 @@ function resetTimer() {
 
     timeLeft = 0;
 
-    document.body.style.background = "#1f2937";
+    document.body.style.background =
+        "#1f2937";
 
     document.getElementById("status").textContent =
         "Bereit";
@@ -225,40 +337,70 @@ function resetTimer() {
 
     document.getElementById("nextAction").textContent =
         "";
+
 }
 
-function toggleFullscreen() {
+function changeValue(id, direction) {
 
-    if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen();
-    } else {
-        document.exitFullscreen();
+    const input =
+        document.getElementById(id);
+
+    let value =
+        Number(input.value);
+
+    let step = 1;
+
+    if (id === "exerciseTime") {
+
+        step =
+            exerciseUnit === "seconds"
+                ? 5
+                : 1;
+
+    } else if (id === "pauseTime") {
+
+        step =
+            pauseUnit === "seconds"
+                ? 5
+                : 1;
+
     }
-}
-function changeValue(id, amount) {
 
-    const input = document.getElementById(id);
+    if (direction > 0) {
 
-    let value = Number(input.value);
+        value += step;
 
-    value += amount;
+    } else {
+
+        value -= step;
+
+    }
 
     if (value < 0) {
+
         value = 0;
+
     }
 
     input.value = value;
+
 }
-document.addEventListener("visibilitychange", async () => {
 
-    if (
-        wakeLock !== null &&
-        document.visibilityState === "visible"
-    ) {
+document.addEventListener(
+    "visibilitychange",
+    async () => {
 
-        wakeLock =
-        await navigator.wakeLock.request("screen");
+        if (
+            wakeLock !== null &&
+            document.visibilityState === "visible"
+        ) {
+
+            wakeLock =
+                await navigator
+                    .wakeLock
+                    .request("screen");
+
+        }
 
     }
-
-});
+);
