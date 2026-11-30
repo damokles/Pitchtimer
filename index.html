@@ -1,138 +1,127 @@
 <!DOCTYPE html>
 <html lang="de">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#16a34a">
+    <title>PitchTimer ⚽</title>
 
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css">
-
-    <title>PitchTimer ⚽</title>
 </head>
-
 <body>
 
-    <h1>⚽ PitchTimer</h1>
+<h1>⚽ PitchTimer</h1>
 
-    <div class="settings">
+<div id="timer">00:00</div>
 
-        <div class="control">
+<div id="round">Runde 0 / 0</div>
 
-            <label>Übung</label>
+<div id="status">Bereit</div>
 
-            <div class="input-vertical">
+<div id="nextAction"></div>
 
+<div class="buttons">
+    <button onclick="startTimer()">Start</button>
+    <button onclick="pauseTimer()">Pause</button>
+    <button onclick="resetTimer()">Reset</button>
+</div>
+
+<div class="settings">
+
+    <div class="control">
+
+        <label>Übung</label>
+
+        <div class="input-vertical">
+
+            <button onclick="changeValue('exerciseTime', 1)">+</button>
+
+            <input
+                id="exerciseTime"
+                type="number"
+                value="30">
+
+            <button onclick="changeValue('exerciseTime', -1)">−</button>
+
+            <div class="unit-toggle">
                 <button
-                    type="button"
-                    onclick="changeValue('exerciseTime', 5)">
-                    +
+                    class="unit-btn active"
+                    id="exerciseSeconds"
+                    onclick="setUnit('exercise', 'seconds')">
+                    S
                 </button>
 
-                <input
-                    id="exerciseTime"
-                    type="number"
-                    value="30">
-
                 <button
-                    type="button"
-                    onclick="changeValue('exerciseTime', -5)">
-                    −
+                    class="unit-btn"
+                    id="exerciseMinutes"
+                    onclick="setUnit('exercise', 'minutes')">
+                    M
                 </button>
-
-            </div>
-
-        </div>
-
-        <div class="control">
-
-            <label>Pause</label>
-
-            <div class="input-vertical">
-
-                <button
-                    type="button"
-                    onclick="changeValue('pauseTime', 5)">
-                    +
-                </button>
-
-                <input
-                    id="pauseTime"
-                    type="number"
-                    value="15">
-
-                <button
-                    type="button"
-                    onclick="changeValue('pauseTime', -5)">
-                    −
-                </button>
-
-            </div>
-
-        </div>
-
-        <div class="control">
-
-            <label>Runden</label>
-
-            <div class="input-vertical">
-
-                <button
-                    type="button"
-                    onclick="changeValue('rounds', 1)">
-                    +
-                </button>
-
-                <input
-                    id="rounds"
-                    type="number"
-                    value="5">
-
-                <button
-                    type="button"
-                    onclick="changeValue('rounds', -1)">
-                    −
-                </button>
-
             </div>
 
         </div>
 
     </div>
 
-    <div class="buttons">
+    <div class="control">
 
-        <button onclick="startTimer()">
-            Start
-        </button>
+        <label>Pause</label>
 
-        <button onclick="pauseTimer()">
-            Pause
-        </button>
+        <div class="input-vertical">
 
-        <button onclick="resetTimer()">
-            Reset
-        </button>
+            <button onclick="changeValue('pauseTime', 1)">+</button>
+
+            <input
+                id="pauseTime"
+                type="number"
+                value="15">
+
+            <button onclick="changeValue('pauseTime', -1)">−</button>
+
+            <div class="unit-toggle">
+
+                <button
+                    class="unit-btn active"
+                    id="pauseSeconds"
+                    onclick="setUnit('pause', 'seconds')">
+                    S
+                </button>
+
+                <button
+                    class="unit-btn"
+                    id="pauseMinutes"
+                    onclick="setUnit('pause', 'minutes')">
+                    M
+                </button>
+
+            </div>
+
+        </div>
 
     </div>
 
-    <div id="round">
-        Runde 0 / 0
+    <div class="control">
+
+        <label>Runden</label>
+
+        <div class="input-vertical">
+
+            <button onclick="changeValue('rounds', 1)">+</button>
+
+            <input
+                id="rounds"
+                type="number"
+                value="5">
+
+            <button onclick="changeValue('rounds', -1)">−</button>
+
+        </div>
+
     </div>
 
-    <div id="status">
-        Bereit
-    </div>
+</div>
 
-    <div id="timer">
-        00:00
-    </div>
-
-    <div id="nextAction"></div>
-
-    <script src="script.js"></script>
+<script src="script.js"></script>
 
 </body>
-
 </html>
