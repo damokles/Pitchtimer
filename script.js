@@ -138,23 +138,28 @@ function updateDisplay() {
 
     }
 
-    if (isExercise) {
+if (isExercise) {
 
-        const pauseText =
-            pauseUnit === "minutes"
-                ? `${Number(document.getElementById("pauseTime").value)} Minute(n) Pause`
-                : `${Number(document.getElementById("pauseTime").value)} Sekunde(n) Pause`;
+    const pauseValue =
+        Number(document.getElementById("pauseTime").value);
 
-        document.getElementById("nextAction").textContent =
-            `Danach: ${pauseText}`;
+    const pauseText =
 
-    } else {
+        pauseUnit === "minutes"
 
-        document.getElementById("nextAction").textContent =
-            `Danach: Runde ${currentRound + 1}`;
+            ? `${pauseValue} ${pauseValue === 1 ? "Minute" : "Minuten"} Pause`
 
-    }
+            : `${pauseValue} ${pauseValue === 1 ? "Sekunde" : "Sekunden"} Pause`;
 
+    document.getElementById("nextAction").textContent =
+        `Danach: ${pauseText}`;
+
+} else {
+
+    document.getElementById("nextAction").textContent =
+        `Danach: Runde ${currentRound + 1}`;
+
+}
 }
 
 async function startTimer() {
@@ -310,8 +315,8 @@ function resetTimer() {
 
     timeLeft = 0;
 
-    document.body.style.background =
-        "#1f2937";
+document.body.style.background =
+    "linear-gradient(180deg, #eef2ff 0%, #f8fafc 100%)";
 
     document.getElementById("status").textContent =
         "Bereit";
@@ -322,8 +327,8 @@ function resetTimer() {
     document.getElementById("round").textContent =
         "Runde 0 / 0";
 
-    document.getElementById("nextAction").textContent =
-        "";
+document.getElementById("nextAction").innerHTML =
+    "&nbsp;";
 
 }
 
