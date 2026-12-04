@@ -2,55 +2,99 @@
     box-sizing: border-box;
 }
 
+html,
+body,
+button {
+    touch-action: manipulation;
+}
+
 body {
 
     margin: 0;
-    padding: 15px;
 
-    background: #1f2937;
+    padding: 20px;
 
-    color: white;
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
 
     text-align: center;
 
-    font-family: Arial, sans-serif;
+    color: #111827;
+
+    background:
+        linear-gradient(
+            180deg,
+            #eef2ff 0%,
+            #f8fafc 100%
+        );
 }
 
 h1 {
-    margin-bottom: 10px;
+
+    margin-top: 0;
+
+    margin-bottom: 20px;
+
+    font-size: 2rem;
+
+    font-weight: 800;
+}
+
+/* ===== TIMER CARD ===== */
+
+#timer,
+#round,
+#status,
+#nextAction {
+
+    max-width: 500px;
+
+    margin-left: auto;
+    margin-right: auto;
 }
 
 #timer {
 
-    font-size: min(16vw, 160px);
+    font-size: min(18vw, 180px);
 
-    font-weight: bold;
+    font-weight: 800;
+
+    line-height: 1;
 
     margin-top: 10px;
 }
 
 #round {
 
-    font-size: 1.8rem;
-
     margin-top: 10px;
+
+    font-size: 1.25rem;
+
+    color: #6b7280;
+
+    font-weight: 600;
 }
 
 #status {
 
-    margin-top: 10px;
+    margin-top: 12px;
 
-    font-size: 1.5rem;
+    font-size: 1.6rem;
 
-    font-weight: bold;
+    font-weight: 700;
 }
 
 #nextAction {
 
-    margin-top: 5px;
+    margin-top: 8px;
 
-    margin-bottom: 20px;
+    margin-bottom: 25px;
+
+    color: #6b7280;
 }
+
+/* ===== BUTTONS ===== */
 
 .buttons {
 
@@ -60,43 +104,101 @@ h1 {
 
     gap: 10px;
 
-    margin-bottom: 25px;
+    margin-bottom: 30px;
 }
 
 .buttons button {
 
     width: 100px;
 
-    height: 50px;
+    height: 52px;
 
     border: none;
 
-    border-radius: 8px;
+    border-radius: 16px;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    color: white;
 
     cursor: pointer;
+
+    box-shadow:
+        0 6px 18px rgba(0,0,0,0.12);
+
+    transition: 0.2s;
 }
 
+.buttons button:hover {
+
+    transform: translateY(-2px);
+}
+
+.buttons button:nth-child(1) {
+
+    background: #16a34a;
+}
+
+.buttons button:nth-child(2) {
+
+    background: #f59e0b;
+}
+
+.buttons button:nth-child(3) {
+
+    background: #ef4444;
+}
+
+/* ===== SETTINGS ===== */
 .settings {
 
     display: flex;
 
     justify-content: center;
 
-    gap: 25px;
-}
+    align-items: flex-start;
 
+    gap: 20px;
+
+    flex-wrap: wrap;
+}
 .control {
+
+    width: 200px;
+
+    background: white;
+
+    padding: 18px;
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,0.08);
 
     display: flex;
 
     flex-direction: column;
 
     align-items: center;
+
+    flex-shrink: 0;
 }
 
 .control label {
 
-    margin-bottom: 8px;
+    margin-bottom: 12px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    color: #6b7280;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
 }
 
 .input-vertical {
@@ -107,106 +209,177 @@ h1 {
 
     align-items: center;
 
-    gap: 4px;
+    gap: 10px;
 }
-
 .input-vertical button {
 
-    width: 42px;
+    width: 28px;
 
-    height: 32px;
+    height: 28px;
 
     border: none;
 
-    border-radius: 6px;
+    border-radius: 8px;
+
+    background: #f3f4f6;
 
     cursor: pointer;
 
-    font-size: 22px;
+    font-size: 18px;
 
     font-weight: bold;
 }
 
 .input-vertical input {
 
-    width: 60px;
+    width: 36px;
 
-    height: 42px;
+    height: 36px;
 
     text-align: center;
 
-    border-radius: 6px;
+    background: #f3f4f6;
 
     border: none;
 
+    border-radius: 10px;
+
     font-size: 20px;
+
+    font-weight: 800;
+
+    color: #111827;
 }
 
 .unit-toggle {
 
-    display: flex;
+    position: relative;
 
-    gap: 4px;
+    width: 80px;
 
-    margin-top: 5px;
-}
+    height: 32px;
 
-.unit-btn {
+    background: #e5e7eb;
 
-    width: 28px;
-
-    height: 24px;
-
-    border: none;
-
-    border-radius: 6px;
-
-    background: #d1d5db;
-
-    color: #111827;
-
-    font-size: 12px;
-
-    font-weight: bold;
+    border-radius: 16px;
 
     cursor: pointer;
 }
 
-.unit-btn.active {
+.toggle-knob {
+
+    position: absolute;
+
+    top: 3px;
+
+    width: 38px;
+
+    height: 26px;
 
     background: #16a34a;
 
-    color: white;
+    border-radius: 13px;
+
+    transition: all .2s ease;
+}
+.toggle-knob.left {
+
+    left: 3px;
 }
 
-.warning {
-    color: red;
+.toggle-knob.right {
+
+    left: 39px;
 }
 
-.blink {
-    animation: blink 1s infinite;
-}
+.toggle-label-left {
 
-@keyframes blink {
-    50% {
-        opacity: 0.2;
-    }
-}
+    position: absolute;
 
+    left: 14px;
+
+    top: 9px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    z-index: 2;
+}.toggle-label-right {
+
+    position: absolute;
+
+    right: 14px;
+
+    top: 9px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    z-index: 2;
+}
+.number-row {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+}
+.number-row button {
+
+    width: 36px;
+
+    height: 36px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #f3f4f6;
+
+    cursor: pointer;
+
+    font-size: 20px;
+
+    font-weight: bold;
+}.number-row input {
+
+    width: 70px;
+
+    height: 42px;
+
+    padding: 0;
+
+    margin: 0;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #f3f4f6;
+
+    text-align: center;
+
+    font-size: 28px;
+
+    font-weight: 800;
+
+    color: #111827;
+}
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
 
     -webkit-appearance: none;
+
     margin: 0;
 }
+input[type="number"] {
 
-@media(max-width:600px){
+    appearance: textfield;
 
-    .settings{
-        gap:15px;
-    }
-
-    #timer{
-        font-size:22vw;
-    }
+    -moz-appearance: textfield;
 }
