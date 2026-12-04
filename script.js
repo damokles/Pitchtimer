@@ -74,50 +74,37 @@ function doubleWhistle() {
 
 }
 
-function setUnit(type, unit) {
+function toggleUnit(type) {
 
     if (type === "exercise") {
 
-        exerciseUnit = unit;
+        exerciseUnit =
+            exerciseUnit === "seconds"
+                ? "minutes"
+                : "seconds";
 
         document
-            .getElementById("exerciseSeconds")
-            .classList.remove("active");
-
-        document
-            .getElementById("exerciseMinutes")
-            .classList.remove("active");
-
-        document
-            .getElementById(
-                unit === "seconds"
-                ? "exerciseSeconds"
-                : "exerciseMinutes"
-            )
-            .classList.add("active");
+            .getElementById("exerciseToggle")
+            .className =
+                exerciseUnit === "seconds"
+                    ? "toggle-knob left"
+                    : "toggle-knob right";
     }
 
     if (type === "pause") {
 
-        pauseUnit = unit;
+        pauseUnit =
+            pauseUnit === "seconds"
+                ? "minutes"
+                : "seconds";
 
         document
-            .getElementById("pauseSeconds")
-            .classList.remove("active");
-
-        document
-            .getElementById("pauseMinutes")
-            .classList.remove("active");
-
-        document
-            .getElementById(
-                unit === "seconds"
-                ? "pauseSeconds"
-                : "pauseMinutes"
-            )
-            .classList.add("active");
+            .getElementById("pauseToggle")
+            .className =
+                pauseUnit === "seconds"
+                    ? "toggle-knob left"
+                    : "toggle-knob right";
     }
-
 }
 
 function updateDisplay() {
