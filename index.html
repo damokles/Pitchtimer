@@ -1,127 +1,181 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
     <title>PitchTimer ⚽</title>
 
-    <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css">
+
 </head>
+
 <body>
 
-<h1>⚽ PitchTimer</h1>
+    <h1>⚽ PitchTimer</h1>
 
-<div id="timer">00:00</div>
+    <div id="timer">
+        00:00
+    </div>
 
-<div id="round">Runde 0 / 0</div>
+    <div id="round">
+        Runde 0 / 0
+    </div>
 
-<div id="status">Bereit</div>
+    <div id="status">
+        Bereit
+    </div>
 
-<div id="nextAction"></div>
+    <div id="nextAction"></div>
 
-<div class="buttons">
-    <button onclick="startTimer()">Start</button>
-    <button onclick="pauseTimer()">Pause</button>
-    <button onclick="resetTimer()">Reset</button>
-</div>
+    <div class="buttons">
 
-<div class="settings">
+        <button onclick="startTimer()">
+            Start
+        </button>
 
-    <div class="control">
+        <button onclick="pauseTimer()">
+            Pause
+        </button>
 
-        <label>Übung</label>
+        <button onclick="resetTimer()">
+            Reset
+        </button>
 
-        <div class="input-vertical">
+    </div>
 
-            <button onclick="changeValue('exerciseTime', 1)">+</button>
+    <div class="settings">
 
-            <input
-                id="exerciseTime"
-                type="number"
-                value="30">
+        <!-- ÜBUNG -->
 
-            <button onclick="changeValue('exerciseTime', -1)">−</button>
+        <div class="control">
 
-            <div class="unit-toggle">
-                <button
-                    class="unit-btn active"
-                    id="exerciseSeconds"
-                    onclick="setUnit('exercise', 'seconds')">
-                    S
+            <label>ÜBUNG</label>
+
+            <div class="input-vertical">
+
+                <div class="number-row">
+
+                    <button onclick="changeValue('exerciseTime', -1)">
+                        −
+                    </button>
+
+<input
+    id="exerciseTime"
+    type="text"
+    value="60">
+
+                    <button onclick="changeValue('exerciseTime', 1)">
+                        +
+                    </button>
+
+                </div>
+
+                <div
+                    class="unit-toggle"
+                    onclick="toggleUnit('exercise')">
+
+                    <div
+                        id="exerciseToggle"
+                        class="toggle-knob left">
+                    </div>
+
+                    <span class="toggle-label-left">
+                        S
+                    </span>
+
+                    <span class="toggle-label-right">
+                        M
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PAUSE -->
+
+        <div class="control">
+
+            <label>PAUSE</label>
+
+            <div class="input-vertical">
+
+                <div class="number-row">
+
+                    <button onclick="changeValue('pauseTime', -1)">
+                        −
+                    </button>
+
+<input
+    id="pauseTime"
+    type="text"
+    value="30">
+
+                    <button onclick="changeValue('pauseTime', 1)">
+                        +
+                    </button>
+
+                </div>
+
+                <div
+                    class="unit-toggle"
+                    onclick="toggleUnit('pause')">
+
+                    <div
+                        id="pauseToggle"
+                        class="toggle-knob left">
+                    </div>
+
+                    <span class="toggle-label-left">
+                        S
+                    </span>
+
+                    <span class="toggle-label-right">
+                        M
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RUNDEN -->
+
+        <div class="control">
+
+            <label>RUNDEN</label>
+
+            <div class="number-row">
+
+                <button onclick="changeValue('rounds', -1)">
+                    −
                 </button>
 
-                <button
-                    class="unit-btn"
-                    id="exerciseMinutes"
-                    onclick="setUnit('exercise', 'minutes')">
-                    M
+<input
+    id="rounds"
+    type="text"
+    value="3">
+
+                <button onclick="changeValue('rounds', 1)">
+                    +
                 </button>
+
             </div>
 
         </div>
 
     </div>
 
-    <div class="control">
-
-        <label>Pause</label>
-
-        <div class="input-vertical">
-
-            <button onclick="changeValue('pauseTime', 1)">+</button>
-
-            <input
-                id="pauseTime"
-                type="number"
-                value="15">
-
-            <button onclick="changeValue('pauseTime', -1)">−</button>
-
-            <div class="unit-toggle">
-
-                <button
-                    class="unit-btn active"
-                    id="pauseSeconds"
-                    onclick="setUnit('pause', 'seconds')">
-                    S
-                </button>
-
-                <button
-                    class="unit-btn"
-                    id="pauseMinutes"
-                    onclick="setUnit('pause', 'minutes')">
-                    M
-                </button>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="control">
-
-        <label>Runden</label>
-
-        <div class="input-vertical">
-
-            <button onclick="changeValue('rounds', 1)">+</button>
-
-            <input
-                id="rounds"
-                type="number"
-                value="5">
-
-            <button onclick="changeValue('rounds', -1)">−</button>
-
-        </div>
-
-    </div>
-
-</div>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 
 </body>
+
 </html>
