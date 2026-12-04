@@ -54,18 +54,16 @@ h1 {
 
 #timer {
 
-    font-size: min(10vw, 90px);
+    font-size: 72px;
 
     font-weight: 800;
 
     line-height: 1;
-
-    margin-top: 10px;
 }
 
 #round {
 
-    margin-top: 4px;
+    margin-top: 2px;
 
     font-size: 1.4rem;
 
@@ -76,7 +74,7 @@ h1 {
 
 #status {
 
-    margin-top: 4px;
+    margin-top: 2px;
 
     font-size: 1.3rem;
 
@@ -392,11 +390,6 @@ input[type="number"] {
     h1 {
         margin-bottom: 6px;
     }
-
-    #timer {
-        font-size: 90px;
-    }
-
     .control {
         padding: 12px;
     }
