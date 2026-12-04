@@ -54,7 +54,7 @@ h1 {
 
 #timer {
 
-    font-size: min(10vw, 80px);
+    font-size: min(10vw, 90px);
 
     font-weight: 800;
 
@@ -394,7 +394,7 @@ input[type="number"] {
     }
 
     #timer {
-        font-size: 110px;
+        font-size: 90px;
     }
 
     .control {
