@@ -71,7 +71,7 @@ h1 {
 
     font-size: 1.25rem;
 
-    color: #6b7280;
+    color: #111827;
 
     font-weight: 600;
 }
@@ -87,11 +87,15 @@ h1 {
 
 #nextAction {
 
+    min-height: 28px;
+
     margin-top: 8px;
 
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 
-    color: #6b7280;
+    color: #111827;
+
+    font-weight: 600;
 }
 
 /* ===== BUTTONS ===== */
